@@ -42,6 +42,8 @@ La [revue de cohérence des 275 résumés du 19 novembre 2026](docs/relectures/2
 
 La [vérification des affirmations contre leurs sources du 19 novembre 2026](docs/relectures/2026-11-19-verification-sources/README.md) liste les corrections de chiffres, d’attributions et de formulations non soutenues par les sources.
 
+L’[actualisation du 22 décembre 2026](docs/relectures/2026-12-22-actualisation/README.md) décrit la mise à jour des 250 cases : retrait de Marine Tondelier, méthode de vérification, limites et points à trancher.
+
 ## Vidéo de présentation
 
 Le [projet Instagram](video/instagram/README.md) contient le film vertical de trente secondes, les sources Hyperframes et GSAP, les captures du site, la narration, la musique ElevenLabs et les commandes de reproduction. La génération de nouveaux audios utilise une clé fournie par l’environnement ; les prises archivées permettent de refaire le rendu sans clé.
