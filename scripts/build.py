@@ -96,7 +96,9 @@ def compile_glossary(items):
             alternatives.append((len(form), re.escape(form) if exact else f"(?i:{re.escape(form)})"))
     alternatives.sort(key=lambda alternative: -alternative[0])
     GLOSSARY_RX = re.compile(
-        r"(?<![\w’'-])(?:" + "|".join(pattern for _, pattern in alternatives) + r")(?!\w)"
+        # Un terme peut suivre une élision (« l’accise », « d’accise »), mais ne commence pas au milieu d’un mot.
+        r"(?<![\w-])(?:(?<![’'])|(?<=\b[ldnsLDNS][’'])|(?<=\b[Qq]u[’']))(?:"
+        + "|".join(pattern for _, pattern in alternatives) + r")(?!\w)"
     ) if alternatives else None
 
 
@@ -192,8 +194,8 @@ def profile(person, snapshot):
         <div class="status">{claim(person["status"], person["status_refs"])}</div>
         <div class="bio">{claim(person["bio"], f"bio-{key}")}</div>
         <div class="profile-links">{profiles_links}</div>
-        <div class="profile-note">{claim("La liste officielle des candidatures doit être publiée au plus tard le 26 mars 2027. Cette édition présente une sélection de personnalités.", "loi,calendrier")}</div>
-        {source_section([f"bio-{key}", *person["status_refs"].split(","), "loi", "calendrier"], credit)}
+        <div class="profile-note">{claim("La liste officielle des candidatures doit être publiée au plus tard le quatrième vendredi avant le premier tour, soit le 26 mars 2027 si celui-ci reste fixé au 18 avril. Un avancement au 11 avril est à l’étude au 22 décembre 2026. Cette édition présente une sélection de personnalités.", "loi-liste,calendrier-te,calendrier-revision")}</div>
+        {source_section([f"bio-{key}", *person["status_refs"].split(","), "loi-liste", "calendrier-te", "calendrier-revision"], credit)}
         </div>
       </article>'''
 
